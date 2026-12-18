@@ -22,7 +22,12 @@ public class PointMetricsController {
     }
 
     @PutMapping
-    public ResponseEntity<Integer> updatePointMetricsAll(){
-        return ResponseEntity.ok(pointMetricService.updatePointMetricsAll());
+    public ResponseEntity<Integer> updateAllCounts(){
+        return ResponseEntity.ok(pointMetricService.updateAllCounts());
+    }
+
+    @PutMapping("/last-clear")
+    public ResponseEntity<Integer> updateLastClearTime(){
+        return ResponseEntity.ok(pointMetricService.updateLastClearTime());
     }
 }

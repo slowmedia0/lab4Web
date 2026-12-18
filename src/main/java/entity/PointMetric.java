@@ -6,19 +6,20 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.Hibernate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.util.Objects;
 
 @Entity
-@Table(name = "points_metrics")
+@Table(name = "point_metrics")
 @NoArgsConstructor
 @Getter
 @Setter
+@EntityListeners(AuditingEntityListener.class)
 public class PointMetric {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "points_metrics_id_seq")
-    @SequenceGenerator(name = "points_metrics_id_seq", sequenceName = "points_metrics_id_seq", allocationSize = 1)
-    @Column(name = "points_metrics_id_seq")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "point_metrics_id_seq")
+    @SequenceGenerator(name = "point_metrics_id_seq", sequenceName = "point_metrics_id_seq", allocationSize = 1)
     private Long id;
 
     @Column(name = "metric_key")

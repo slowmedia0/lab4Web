@@ -14,10 +14,12 @@ import java.util.Optional;
 
 public interface PointRepository extends JpaRepository<Point, Long> {
     @Modifying
-    @Query("UPDATE Point p SET p.deletedAt = : CURRENT_TIMESTAMP WHERE p.deletedAt IS NULL")
+    @Query("UPDATE Point p SET p.baseEntity.deletedAt = CURRENT_TIMESTAMP WHERE p.baseEntity.deletedAt IS NULL")
     void softDeleteAll();
 
     List<Point> findByHit(boolean hit);
+
+    long countByHit(boolean hit);
 
     @Modifying
     default Optional<Point> saveSafely(Point point){

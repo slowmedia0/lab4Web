@@ -8,9 +8,9 @@ import java.time.Instant;
 
 public record FailedAttemptResponse(
         Long id,
-        String xParam,
-        String yParam,
-        String rParam,
+        String paramX,
+        String paramY,
+        String paramR,
         Instant createdAt,
         Instant updatedAt,
         Instant deletedAt

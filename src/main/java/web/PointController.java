@@ -5,6 +5,8 @@ import dto.FailedAttemptResponse;
 import dto.PointRequest;
 import dto.PointResponse;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +24,7 @@ public class PointController {
     private final PointService pointService;
 
     @GetMapping
-    public Page<PointResponse> getPagePoints(@RequestParam(name = "pageNumber") int pageNumber, @RequestParam(name = "pageSize") int pageSize){
+    public Page<PointResponse> getPagePoints(@RequestParam(name = "pageNumber") @Min(1) int pageNumber, @RequestParam(name = "pageSize") @Min(1) @Max(100) int pageSize) {
         return pointService.getPagePoints(pageNumber, pageSize);
     }
 

@@ -4,9 +4,9 @@ import jakarta.validation.constraints.NotNull;
 
 public record FailedAttemptRequest(
         @NotNull
-        String xParam,
+        String paramX,
         @NotNull
-        String yParam,
+        String paramY,
         @NotNull
-        String rParam
+        String paramR
 ) {}

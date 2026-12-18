@@ -23,24 +23,36 @@ public class PointMetricService {
     }
 
     @Transactional
-    public int updatePointMetricsAll(){
-        return updateCountPointsMetric()+updateCountHitPointsMetric()+updateCountMissPointsMetric()+updateLastClearTime();
+    public int updateAllCounts(){
+        return updateCountPointsMetric()+updateCountHitPointsMetric()+updateCountMissPointsMetric();
     }
 
     private int updateCountPointsMetric(){
-        return pointMetricRepository.updateCountPoints(String.valueOf(pointService.calculateCountPointsMetric()));
+        int k = 0;
+        k = pointMetricRepository.updateCountPoints(String.valueOf(pointService.calculateCountPointsMetric()));
+        pointMetricRepository.updateUpdatedAtByMetricKey("count_points");
+        return k;
     }
 
     private int updateCountHitPointsMetric(){
-        return pointMetricRepository.updateHitCount(String.valueOf(pointService.calculateCountHitPoints()));
+        int k = 0;
+        k = pointMetricRepository.updateHitCount(String.valueOf(pointService.calculateCountHitPoints()));
+        pointMetricRepository.updateUpdatedAtByMetricKey("hit_counts");
+        return k;
     }
 
     private int updateCountMissPointsMetric(){
-        return pointMetricRepository.updateHitCount(String.valueOf(pointService.calculateCountMissPoints()));
+        int k = 0;
+        k = pointMetricRepository.updateMissCount(String.valueOf(pointService.calculateCountMissPoints()));
+        pointMetricRepository.updateUpdatedAtByMetricKey("miss_counts");
+        return k;
     }
 
-    private int updateLastClearTime(){
-        return pointMetricRepository.updateLastClearTime(String.valueOf(Instant.now()));
+    @Transactional
+    public int updateLastClearTime(){
+        int k = 0;
+        k = pointMetricRepository.updateLastClearTime(String.valueOf(Instant.now()));
+        pointMetricRepository.updateUpdatedAtByMetricKey("last_clear_timestamp");
+        return k;
     }
-
 }

@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.Hibernate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.util.Objects;
 
@@ -14,11 +15,11 @@ import java.util.Objects;
 @NoArgsConstructor
 @Getter
 @Setter
+@EntityListeners(AuditingEntityListener.class)
 public class Point {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "points_id_seq")
     @SequenceGenerator(name = "points_id_seq", sequenceName = "points_id_seq", allocationSize = 1)
-    @Column(name = "points_id")
     private Long id;
 
     private long x;

@@ -11,7 +11,7 @@ import java.util.Optional;
 
 public interface FailedAttemptRepository extends JpaRepository<FailedAttempt, Long> {
     @Modifying
-    @Query("UPDATE FailedAttempt fa SET fa.deletedAt = CURRENT_TIMESTAMP")
+    @Query("UPDATE FailedAttempt fa SET fa.baseEntity.deletedAt = CURRENT_TIMESTAMP WHERE fa.baseEntity.deletedAt IS NULL")
     void softDeleteAll();
 
     @Modifying

@@ -39,23 +39,23 @@ public class PointService {
     }
 
     @Transactional(readOnly = true)
-    public int calculateCountPointsMetric(){
-        return pointRepository.findAll().size();
+    public long calculateCountPointsMetric(){
+        return pointRepository.count();
     }
 
     @Transactional(readOnly = true)
-    public int calculateCountHitPoints(){
-        return pointRepository.findByHit(true).size();
+    public long calculateCountHitPoints(){
+        return pointRepository.countByHit(true);
     }
 
     @Transactional(readOnly = true)
-    public int calculateCountMissPoints(){
-        return pointRepository.findByHit(false).size();
+    public long calculateCountMissPoints(){
+        return pointRepository.countByHit(false);
     }
 
     @Transactional(readOnly = true)
-    public Page<PointResponse> getPagePoints(@Min(1) int pageNumber, @Min(1) @Max(100) int pageSize){
-        Pageable pageable = PageRequest.of(pageNumber, pageSize, Sort.by("id").ascending());
+    public Page<PointResponse> getPagePoints(int pageNumber, int pageSize){
+        Pageable pageable = PageRequest.of(pageNumber-1, pageSize, Sort.by("id").ascending());
         return pointRepository.findAll(pageable).map(pointMapper::toResponse);
     }
 
@@ -71,18 +71,16 @@ public class PointService {
         else {
             point.setHit(false);
         }
-        Optional<Point> optional = pointRepository.saveSafely(point);
-        return Optional.of(pointMapper.toResponse(optional.get()));
+        return pointRepository.saveSafely(point).map(pointMapper::toResponse);
     }
 
     @Transactional
     public Optional<FailedAttemptResponse> createFailedAttempt(FailedAttemptRequest failedAttemptRequest){
         FailedAttempt failedAttempt = new FailedAttempt();
-        failedAttempt.setXParam(failedAttemptRequest.xParam());
-        failedAttempt.setYParam(failedAttemptRequest.yParam());
-        failedAttempt.setRParam(failedAttemptRequest.rParam());
-        Optional<FailedAttempt> optional = failedAttemptRepository.saveSafely(failedAttempt);
-        return Optional.of(failedAttemptMapper.toResponse(optional.get()));
+        failedAttempt.setParamX(failedAttemptRequest.paramX());
+        failedAttempt.setParamY(failedAttemptRequest.paramY());
+        failedAttempt.setParamR(failedAttemptRequest.paramR());
+        return failedAttemptRepository.saveSafely(failedAttempt).map(failedAttemptMapper::toResponse);
     }
 
     @Transactional
@@ -90,19 +88,19 @@ public class PointService {
         failedAttemptRepository.deleteAll();
     }
 
-    private boolean checkOnHit(long x, double y, long r) {
-        //Треугольник
-        if (x >= 0 && x <= r / 2 && y >= -r && y <= 0) {
+    private boolean checkOnHit(double x, double y, long r) {
+        if (x >= 0 && x <= r / 2.0 && y >= -r && y <= 0) {
             return true;
         }
-        //Четверть окружности
-        if (x >= 0 && y >= 0 && (Math.pow(x, 2) + Math.pow(y, 2) <= Math.pow(r, 2))) {
+
+        if (x >= 0 && y >= 0 && Math.pow(x, 2) + Math.pow(y, 2) <= Math.pow(r, 2)) {
             return true;
         }
-        //Прямоугольник
-        if (x >= -r && x <= 0 && y >=(-r/2-1/2*x) && y <= 0) {
+
+        if (x >= -r && x <= 0 && y >= -(x + r) / 2.0 && y <= 0) {
             return true;
         }
+
         return false;
     }
 

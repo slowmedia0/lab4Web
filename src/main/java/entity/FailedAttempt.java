@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.Hibernate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.util.Objects;
 
@@ -14,19 +15,19 @@ import java.util.Objects;
 @NoArgsConstructor
 @Getter
 @Setter
+@EntityListeners(AuditingEntityListener.class)
 public class FailedAttempt {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "failed_attempts_id_seq")
-    @SequenceGenerator(name = "failed_attempts_seq", sequenceName = "failed_attempts_id_seq", allocationSize = 1)
-    @Column(name = "failed_attempts_id")
+    @SequenceGenerator(name = "failed_attempts_id_seq", sequenceName = "failed_attempts_id_seq", allocationSize = 1)
     private Long id;
 
     @Column(name = "x_param")
-    private String xParam;
+    private String paramX;
     @Column(name = "y_param")
-    private String yParam;
+    private String paramY;
     @Column(name = "r_param")
-    private String rParam;
+    private String paramR;
 
     @Embedded
     private BaseEntity baseEntity = new BaseEntity();
