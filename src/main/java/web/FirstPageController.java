@@ -1,9 +1,12 @@
 package web;
 
-import dto.PointMetricDto;
+import dto.PointMetricResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
+
+
+
 import org.springframework.web.bind.annotation.*;
 import service.PointMetricService;
 import service.PointService;
@@ -18,24 +21,19 @@ public class FirstPageController {
     private final PointService pointService;
     private final PointMetricService pointMetricService;
 
-    // DELETE points
-    // POST update-points-metrics
-    // GET points-metrics
-
-    @GetMapping("/points-metrics")
-    public ResponseEntity<List<PointMetricDto>> getPointMetricsAll(){
-        return ResponseEntity.ok(pointMetricService.findPointMetricsAll());
+    @GetMapping("/point-metrics")
+    public ResponseEntity<List<PointMetricResponse>> getPointMetricsAll(){
+        return ResponseEntity.ok(pointMetricService.getPointMetricsAll());
     }
 
-    @DeleteMapping("/clear-points")
-    public ResponseEntity<Void> clearPoints(){
-        pointService.clearPoints();
+    @DeleteMapping("/delete-points")
+    public ResponseEntity<Void> deletePoints(){
+        pointService.deletePoints();
         return ResponseEntity.noContent().build();
     }
 
-    @PostMapping("/update-points-metrics")
-    public ResponseEntity<Integer> refreshPointMetricsAll(){
-        return ResponseEntity.ok(pointMetricService.updatePointsMetric());
+    @PostMapping("/update-point-metrics")
+    public ResponseEntity<Integer> updatePointMetricsAll(){
+        return ResponseEntity.ok(pointMetricService.updatePointMetricsAll());
     }
-
 }

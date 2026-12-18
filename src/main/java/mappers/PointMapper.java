@@ -1,11 +1,12 @@
 package mappers;
 
-import dto.PointDto;
+import dto.PointRequest;
+import dto.PointResponse;
 import entity.Point;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface PointMapper {
-    PointDto toDto(Point point);
-    Point toEntity(PointDto pointDto);
+    PointResponse toResponse(Point point);
+    Point toEntity(PointRequest pointRequest);
 }

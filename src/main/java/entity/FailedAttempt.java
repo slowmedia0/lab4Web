@@ -11,7 +11,6 @@ import java.util.Objects;
 
 @Entity
 @Table(name =  "failled_attempts")
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 @Setter
 public class FailedAttempt {

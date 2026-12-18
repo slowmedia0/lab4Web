@@ -1,7 +1,7 @@
 package service;
 
 import dao.PointMetricRepository;
-import dto.PointMetricDto;
+import dto.PointMetricResponse;
 import lombok.RequiredArgsConstructor;
 import mappers.PointMetricMapper;
 import org.springframework.stereotype.Service;
@@ -18,12 +18,12 @@ public class PointMetricService {
     private final PointService pointService;
 
     @Transactional(readOnly = true)
-    public List<PointMetricDto> findPointMetricsAll(){
+    public List<PointMetricResponse> getPointMetricsAll(){
         return pointMetricRepository.findAll().stream().map(pointMetric -> pointMetricMapper.toDto(pointMetric)).toList();
     }
 
     @Transactional
-    public int updatePointsMetric(){
+    public int updatePointMetricsAll(){
         return updateCountPointsMetric()+updateCountHitPointsMetric()+updateCountMissPointsMetric()+updateLastClearTime();
     }
 
@@ -42,7 +42,5 @@ public class PointMetricService {
     private int updateLastClearTime(){
         return pointMetricRepository.updateLastClearTime(String.valueOf(Instant.now()));
     }
-
-
 
 }

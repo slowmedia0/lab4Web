@@ -1,11 +1,12 @@
 package mappers;
 
-import dto.FailedAttemptDto;
+import dto.FailedAttemptRequest;
+import dto.FailedAttemptResponse;
 import entity.FailedAttempt;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface FailedAttemptMapper {
-    FailedAttemptDto toDto (FailedAttempt failedAttempt);
-    FailedAttempt toEntity(FailedAttemptDto failedAttemptDto);
+    FailedAttemptResponse toResponse (FailedAttempt failedAttempt);
+    FailedAttempt toEntity(FailedAttemptRequest failedAttemptRequest);
 }

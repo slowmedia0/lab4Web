@@ -11,7 +11,7 @@ import java.util.Objects;
 
 @Entity
 @Table(name = "points")
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 @Getter
 @Setter
 public class Point {
