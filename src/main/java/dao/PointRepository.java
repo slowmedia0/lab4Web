@@ -19,6 +19,7 @@ public interface PointRepository extends JpaRepository<Point, Long> {
 
     List<Point> findByHit(boolean hit);
 
+    @Modifying
     default Optional<Point> saveSafely(Point point){
         try {
             return Optional.of(saveAndFlush(point));
@@ -27,5 +28,4 @@ public interface PointRepository extends JpaRepository<Point, Long> {
             return Optional.empty();
         }
     }
-
 }

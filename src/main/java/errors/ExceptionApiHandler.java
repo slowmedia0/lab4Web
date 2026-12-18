@@ -15,6 +15,7 @@ public class ExceptionApiHandler {
     public ErrorResponse handleBadJson(HttpMessageNotReadableException e){
         return ErrorResponse.create(e, HttpStatus.BAD_REQUEST, "Некорректный формат JSON или несоответствующий тип данных параметров");
     }
+
     @ExceptionHandler(ConstraintViolationException.class)
     public ErrorResponse handleRequestParamValidation(ConstraintViolationException e){
         return ErrorResponse.create(e, HttpStatus.BAD_REQUEST, "Невалидные параметры запроса");

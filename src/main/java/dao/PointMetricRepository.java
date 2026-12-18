@@ -8,7 +8,7 @@ import org.springframework.data.repository.query.Param;
 
 public interface PointMetricRepository extends JpaRepository<PointMetric, Long> {
     @Modifying
-    @Query("UPDATE PointMetric pm SET pm.metricVal := value WHERE pm.metricKey = 'last_clear_time' ")
+    @Query("UPDATE PointMetric pm SET pm.metricVal := value WHERE pm.metricKey = 'last_clear_timestamp' ")
     int updateLastClearTime(@Param("value") String value);
 
     @Modifying
@@ -16,11 +16,11 @@ public interface PointMetricRepository extends JpaRepository<PointMetric, Long> 
     int updateCountPoints(@Param("value") String value);
 
     @Modifying
-    @Query("UPDATE PointMetric pm SET pm.metricVal := value WHERE pm.metricKey = 'hit_count' ")
+    @Query("UPDATE PointMetric pm SET pm.metricVal := value WHERE pm.metricKey = 'hit_counts' ")
     int updateHitCount(@Param("value") String value);
 
     @Modifying
-    @Query("UPDATE PointMetric pm SET pm.metricVal := value WHERE pm.metricKey = 'miss_count' ")
+    @Query("UPDATE PointMetric pm SET pm.metricVal := value WHERE pm.metricKey = 'miss_counts' ")
     int updateMissCount(@Param("value") String value);
 
     @Modifying

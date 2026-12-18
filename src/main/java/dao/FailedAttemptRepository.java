@@ -14,6 +14,7 @@ public interface FailedAttemptRepository extends JpaRepository<FailedAttempt, Lo
     @Query("UPDATE FailedAttempt fa SET fa.deletedAt = CURRENT_TIMESTAMP")
     void softDeleteAll();
 
+    @Modifying
     default Optional<FailedAttempt> saveSafely(FailedAttempt failedAttempt){
         try {
             return Optional.of(saveAndFlush(failedAttempt));

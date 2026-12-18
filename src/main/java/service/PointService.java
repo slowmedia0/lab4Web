@@ -12,6 +12,7 @@ import entity.Point;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import mappers.FailedAttemptMapper;
 import mappers.PointMapper;
 import org.springframework.data.domain.Page;
@@ -23,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class PointService {
@@ -89,13 +91,16 @@ public class PointService {
     }
 
     private boolean checkOnHit(long x, double y, long r) {
-        if (x >= 0 && x <= r / 2 && y >= 0 && y <= r) {
+        //Треугольник
+        if (x >= 0 && x <= r / 2 && y >= -r && y <= 0) {
             return true;
         }
-        if (x >= 0 && y <= 0 && (Math.pow(x, 2) + Math.pow(y, 2) <= Math.pow(r / 2, 2))) {
+        //Четверть окружности
+        if (x >= 0 && y >= 0 && (Math.pow(x, 2) + Math.pow(y, 2) <= Math.pow(r, 2))) {
             return true;
         }
-        if (x >= -r && x <= 0 && y >= 0 && y <= r && y <= (x + r)) {
+        //Прямоугольник
+        if (x >= -r && x <= 0 && y >=(-r/2-1/2*x) && y <= 0) {
             return true;
         }
         return false;
