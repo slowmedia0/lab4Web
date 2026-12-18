@@ -8,9 +8,9 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface FailedAttemptMapper {
-    @Mapping(target = "createdAt", source = "baseEntity.createdAt")
-    @Mapping(target = "updatedAt", source = "baseEntity.updatedAt")
-    @Mapping(target = "deletedAt", source = "baseEntity.deletedAt")
+    @Mapping(target = "createdAt", source = "failedAttempt.baseEntity.createdAt")
+    @Mapping(target = "updatedAt", source = "failedAttempt.baseEntity.updatedAt")
+    @Mapping(target = "deletedAt", source = "failedAttempt.baseEntity.deletedAt")
     FailedAttemptResponse toResponse (FailedAttempt failedAttempt);
 
     @Mapping(target = "id", ignore = true)

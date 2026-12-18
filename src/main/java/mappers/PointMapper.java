@@ -8,9 +8,9 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface PointMapper {
-    @Mapping(target = "createdAt", source = "baseEntity.createdAt")
-    @Mapping(target = "updatedAt", source = "baseEntity.updatedAt")
-    @Mapping(target = "deletedAt", source = "baseEntity.deletedAt")
+    @Mapping(target = "createdAt", source = "point.baseEntity.createdAt")
+    @Mapping(target = "updatedAt", source = "point.baseEntity.updatedAt")
+    @Mapping(target = "deletedAt", source = "point.baseEntity.deletedAt")
     PointResponse toResponse(Point point);
 
     @Mapping(target = "id", ignore = true)

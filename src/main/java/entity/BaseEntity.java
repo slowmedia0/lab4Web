@@ -18,7 +18,7 @@ public class BaseEntity {
     private Instant createdAt;
     @LastModifiedDate
     @Column(name = "updated_at")
-    private Instant updateAt;
+    private Instant updatedAt;
     @Column(name = "deleted_at")
     private Instant deletedAt;
 

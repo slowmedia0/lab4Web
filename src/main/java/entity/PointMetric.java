@@ -11,14 +11,14 @@ import java.util.Objects;
 
 @Entity
 @Table(name = "points_metrics")
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 @Getter
 @Setter
 public class PointMetric {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "points_metrics_id_seq")
-    @SequenceGenerator(name = "points_metrics_id_seq", sequenceName = "points_metrics_id_seq", allocationSize = 50)
-    @Column(name = "points_metrics_id")
+    @SequenceGenerator(name = "points_metrics_id_seq", sequenceName = "points_metrics_id_seq", allocationSize = 1)
+    @Column(name = "points_metrics_id_seq")
     private Long id;
 
     @Column(name = "metric_key")

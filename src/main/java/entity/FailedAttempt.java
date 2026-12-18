@@ -10,14 +10,15 @@ import org.hibernate.Hibernate;
 import java.util.Objects;
 
 @Entity
-@Table(name =  "failled_attempts")
+@Table(name =  "failed_attempts")
+@NoArgsConstructor
 @Getter
 @Setter
 public class FailedAttempt {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "failled_attempts_id_seq")
-    @SequenceGenerator(name = "failled_attempts_seq", sequenceName = "failled_attempts_id_seq", allocationSize = 50)
-    @Column(name = "failled_attempts_id")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "failed_attempts_id_seq")
+    @SequenceGenerator(name = "failed_attempts_seq", sequenceName = "failed_attempts_id_seq", allocationSize = 1)
+    @Column(name = "failed_attempts_id")
     private Long id;
 
     @Column(name = "x_param")
