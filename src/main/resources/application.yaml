@@ -5,7 +5,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/lab4Web
     username: postgres
-    password: "56793"
+    password: ${DB_PASSWORD}
 
   jpa:
     hibernate:

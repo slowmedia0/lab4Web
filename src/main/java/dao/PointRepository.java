@@ -13,10 +13,6 @@ import java.util.List;
 import java.util.Optional;
 
 public interface PointRepository extends JpaRepository<Point, Long> {
-    @Modifying
-    @Query("UPDATE Point p SET p.baseEntity.deletedAt = CURRENT_TIMESTAMP WHERE p.baseEntity.deletedAt IS NULL")
-    void softDeleteAll();
-
     List<Point> findByHit(boolean hit);
 
     long countByHit(boolean hit);

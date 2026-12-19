@@ -1,8 +1,10 @@
 package service;
 
+import dao.PointMetricDao;
 import dao.PointMetricRepository;
 import dao.PointRepository;
 import dto.PointMetricResponse;
+import enums.MetricKey;
 import lombok.RequiredArgsConstructor;
 import mappers.PointMetricMapper;
 import org.springframework.stereotype.Service;
@@ -17,43 +19,46 @@ public class PointMetricService {
     private final PointMetricMapper pointMetricMapper;
     private final PointMetricRepository pointMetricRepository;
     private final PointRepository pointRepository;
+    private final PointMetricDao pointMetricDao;
 
     @Transactional(readOnly = true)
     public List<PointMetricResponse> getPointMetricsAll(){
-        return pointMetricRepository.findAll().stream().map(pointMetricMapper::toDto).toList();
+        return pointMetricRepository.findAll().stream()
+                .map(pointMetricMapper::toDto)
+                .toList();
     }
 
     @Transactional
     public int updateAllCounts(){
-        return updateCountPointsMetric()+updateCountHitPointsMetric()+updateCountMissPointsMetric();
+        return updateCountPointsMetric() + updateCountHitPointsMetric() + updateCountMissPointsMetric();
     }
 
     private int updateCountPointsMetric(){
-        int k = 0;
-        k = pointMetricRepository.updateCountPoints(String.valueOf(pointRepository.count()));
-        pointMetricRepository.updateUpdatedAtByMetricKey("count_points");
-        return k;
+        return pointMetricDao.updateMetric(
+                MetricKey.COUNT_POINTS,
+                String.valueOf(pointRepository.count())
+        );
     }
 
     private int updateCountHitPointsMetric(){
-        int k = 0;
-        k = pointMetricRepository.updateHitCount(String.valueOf(pointRepository.countByHit(true)));
-        pointMetricRepository.updateUpdatedAtByMetricKey("hit_counts");
-        return k;
+        return pointMetricDao.updateMetric(
+                MetricKey.HIT_COUNTS,
+                String.valueOf(pointRepository.countByHit(true))
+        );
     }
 
     private int updateCountMissPointsMetric(){
-        int k = 0;
-        k = pointMetricRepository.updateMissCount(String.valueOf(pointRepository.countByHit(false)));
-        pointMetricRepository.updateUpdatedAtByMetricKey("miss_counts");
-        return k;
+        return pointMetricDao.updateMetric(
+                MetricKey.MISS_COUNTS,
+                String.valueOf(pointRepository.countByHit(false))
+        );
     }
 
     @Transactional
     public int updateLastClearTime(){
-        int k = 0;
-        k = pointMetricRepository.updateLastClearTime(String.valueOf(Instant.now()));
-        pointMetricRepository.updateUpdatedAtByMetricKey("last_clear_timestamp");
-        return k;
+        return pointMetricDao.updateMetric(
+                MetricKey.LAST_CLEAR_TIMESTAMP,
+                Instant.now().toString()
+        );
     }
 }

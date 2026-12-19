@@ -30,4 +30,6 @@ public interface PointMetricRepository extends JpaRepository<PointMetric, Long> 
     @Modifying
     @Query("UPDATE PointMetric pm SET pm.baseEntity.updatedAt = CURRENT_TIMESTAMP WHERE pm.metricKey = :key")
     int updateUpdatedAtByMetricKey(@Param("key") String key);
+
+
 }
