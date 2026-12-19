@@ -30,8 +30,7 @@ public class PointController {
 
     @PostMapping
     public ResponseEntity<PointResponse> createPoint(@Valid @RequestBody PointRequest pointRequest){
-        Optional<PointResponse> optional = pointService.createPoint(pointRequest);
-        return optional.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.status(409).build());
+        return ResponseEntity.ok(pointService.createPoint(pointRequest));
     }
 
     @DeleteMapping

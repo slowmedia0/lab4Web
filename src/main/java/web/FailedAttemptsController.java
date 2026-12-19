@@ -26,7 +26,6 @@ public class FailedAttemptsController {
 
     @PostMapping
     public ResponseEntity<FailedAttemptResponse> createFailedAttempt(@Valid @RequestBody FailedAttemptRequest failedAttemptRequest){
-        Optional<FailedAttemptResponse> optional = pointService.createFailedAttempt(failedAttemptRequest);
-        return optional.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.status(409).build());
+        return ResponseEntity.ok(pointService.createFailedAttempt(failedAttemptRequest));
     }
 }

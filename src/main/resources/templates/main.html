@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторная работа №4</title>
+    <link rel="stylesheet" th:href="@{/api/v1/style.css}">
+    <script th:src="@{/api/v1/main.js}" defer></script>
+</head>
+<body>
+
+<table class="layout-table">
+    <thead>
+    <tr>
+        <td colspan="2" class="header">
+            ФИО: Кошелев Илья Олегович | Группа: P3210 |
+            Вариант: <span th:text="${@environment.getProperty('lab.variant')}"></span>
+        </td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td class="graph">
+            <canvas id="canvas" width="400" height="400"></canvas>
+
+            <form id="search" name="search" method="post"
+                  th:action="@{/api/v1/points}" novalidate>
+
+                <div>
+                    <label>изменение X</label>
+                    <button type="button" class="x-btn"
+                            th:each="x : ${#numbers.sequence(-5, 3)}"
+                            th:value="${x}"
+                            th:text="${x}">
+                    </button>
+                </div>
+
+                <p>
+                    <label for="Y">изменение Y</label>
+                    <input type="text" required id="Y" name="y"
+                           placeholder="От -3 до 3">
+                </p>
+
+                <div>
+                    <label for="selectR">изменение R</label>
+                    <select id="selectR" name="r">
+                        <option value="" disabled selected>Выберите R</option>
+                        <option th:each="r : ${#numbers.sequence(1, 5)}"
+                                th:value="${r}"
+                                th:text="${r}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="error-message" id="error" role="alert"></div>
+
+                <button type="submit" id="check">Проверить точку</button>
+            </form>
+        </td>
+
+        <td class="results">
+            <button type="button" id="asc">Сортировать время по возрастанию</button>
+            <button type="button" id="desc">Сортировать время по убыванию</button>
+
+            <div class="pagination">
+                <button type="button" id="prev">Назад</button>
+                <span id="page-info">Страница 1 из 1</span>
+                <input type="number" id="page-input" min="1" aria-label="Страница">
+                <button type="button" id="go-to-page">Перейти</button>
+                <button type="button" id="next">Вперед</button>
+            </div>
+
+            <div class="results-container">
+                <table id="tableOfResults" border="1">
+                    <thead>
+                    <tr>
+                        <th>X</th>
+                        <th>Y</th>
+                        <th>R</th>
+                        <th>Результат</th>
+                        <th>Время</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+
+                <a th:href="@{/api/v1/statistics}">Общая статистика</a>
+            </div>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

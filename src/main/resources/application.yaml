@@ -1,10 +1,19 @@
 spring:
   application:
     name: lab4Web
+
   datasource:
     url: jdbc:postgresql://localhost:5432/lab4Web
     username: postgres
     password: "56793"
+
   jpa:
     hibernate:
       ddl-auto: validate
+
+  mvc:
+    servlet:
+      path: /api/v1
+
+lab:
+  variant: 58839

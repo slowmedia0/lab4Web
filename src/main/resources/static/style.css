@@ -1,0 +1,128 @@
+body {
+    font-family: sans-serif;
+    color: #333;
+}
+
+.header {
+    font-family: cursive;
+    color: #1a5276;
+    font-size: 20px;
+    text-align: center;
+    padding: 10px;
+}
+
+.error-message {
+    color: red;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+.x-btn.active {
+    background-color: #2ecc71 !important;
+    color: #ffffff !important;
+    border: 2px solid #27ae60 !important;
+    font-weight: bold;
+}
+
+input[type="text"], select, button {
+    padding: 6px 10px;
+    margin: 4px 2px;
+}
+
+button:hover {
+    background-color: #d5f5e3;
+    cursor: pointer;
+}
+
+input[type="text"]:focus {
+    border: 2px solid #2980b9;
+}
+
+input[type="text"]::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+.layout-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.layout-table > tbody > tr > td {
+    vertical-align: top;
+    padding: 15px;
+}
+
+.graph, .results {
+    width: 50%;
+}
+
+canvas {
+    max-width: 100%;
+    cursor: crosshair;
+}
+
+#page-input {
+    width: 50px;
+    margin: 0 5px;
+}
+
+.results-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.results-container a {
+    white-space: nowrap;
+    margin-top: 3px;
+}
+
+a {
+    color: #1a5276;
+}
+
+.stats {
+    margin: 20px auto;
+    width: fit-content;
+}
+
+.stats table {
+    margin: 15px 0;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.stats th {
+    text-align: left;
+}
+
+.stats table :is(td, th) {
+    padding: 5px 8px;
+    border: 1px solid #999;
+}
+
+.stats #error {
+    color: #b00;
+}
+
+dialog {
+    border: 1px solid #999;
+    color: #333;
+}
+
+dialog::backdrop {
+    background: #0005;
+}
+
+@media (max-width: 600px) {
+    .layout-table > tbody > tr > td {
+        display: block;
+        width: auto !important;
+        overflow: auto;
+    }
+}

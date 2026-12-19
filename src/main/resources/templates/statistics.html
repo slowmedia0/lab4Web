@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Общая статистика</title>
+
+    <link rel="stylesheet" th:href="@{/api/v1/style.css}">
+    <script th:src="@{/api/v1/statistics.js}" defer></script>
+</head>
+<body>
+
+<main class="stats"
+      th:attr="data-metrics=@{/api/v1/point-metrics},data-points=@{/api/v1/points}">
+
+    <div class="header">Общая статистика</div>
+
+    <table>
+        <tr>
+            <th>Всего точек</th>
+            <td id="count_points">—</td>
+        </tr>
+        <tr>
+            <th>Попаданий</th>
+            <td id="hit_counts">—</td>
+        </tr>
+        <tr>
+            <th>Промахов</th>
+            <td id="miss_counts">—</td>
+        </tr>
+        <tr>
+            <th>Последняя очистка</th>
+            <td id="last_clear_timestamp">—</td>
+        </tr>
+    </table>
+
+    <button id="clear">Очистить все точки</button>
+
+    <a th:href="@{/api/v1/main}">Проверить точку</a>
+
+    <p id="error" role="alert"></p>
+
+    <dialog aria-labelledby="question">
+        <p id="question">Удалить все точки из системы?</p>
+
+        <button id="cancel" autofocus>Отмена</button>
+        <button id="confirm">Удалить</button>
+    </dialog>
+
+</main>
+
+</body>
+</html>

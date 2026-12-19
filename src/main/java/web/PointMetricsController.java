@@ -20,14 +20,4 @@ public class PointMetricsController {
     public ResponseEntity<List<PointMetricResponse>> getPointMetricsAll(){
         return ResponseEntity.ok(pointMetricService.getPointMetricsAll());
     }
-
-    @PutMapping
-    public ResponseEntity<Integer> updateAllCounts(){
-        return ResponseEntity.ok(pointMetricService.updateAllCounts());
-    }
-
-    @PutMapping("/last-clear")
-    public ResponseEntity<Integer> updateLastClearTime(){
-        return ResponseEntity.ok(pointMetricService.updateLastClearTime());
-    }
 }

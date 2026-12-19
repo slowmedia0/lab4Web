@@ -20,14 +20,4 @@ public interface PointRepository extends JpaRepository<Point, Long> {
     List<Point> findByHit(boolean hit);
 
     long countByHit(boolean hit);
-
-    @Modifying
-    default Optional<Point> saveSafely(Point point){
-        try {
-            return Optional.of(saveAndFlush(point));
-        }
-        catch (DataIntegrityViolationException e){
-            return Optional.empty();
-        }
-    }
 }
